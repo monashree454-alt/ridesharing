@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELLOREHUB | Smart Surge Pricing Rides</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #f6f5fa;
+      color: #222;
+    }
+
+    header {
+      background: linear-gradient(90deg, #a88beb, #f8ceec);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      height: 60px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #5e17eb;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1517949908114-720226b864b2?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 8rem 1rem;
+      background-blend-mode: overlay;
+      background-color: rgba(93, 0, 255, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-top: 1rem;
+      color: #f1f1f1;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #7af59d;
+      color: #222;
+      padding: 0.8rem 1.8rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 2rem;
+      transition: 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      background: #4be37a;
+    }
+
+    /* Services */
+    .services {
+      padding: 5rem 2rem;
+      background-color: #f3f0fb;
+      text-align: center;
+    }
+
+    .services h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #5e17eb;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .service-card h3 {
+      color: #5e17eb;
+      margin-bottom: 1rem;
+    }
+
+    /* Pricing */
+    .pricing {
+      background: url('https://images.unsplash.com/photo-1601924638867-3ec3b6c9c3b0?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+      background-blend-mode: overlay;
+      background-color: rgba(122, 245, 157, 0.3);
+      padding: 5rem 2rem;
+      color: #222;
+      text-align: center;
+    }
+
+    .pricing h2 {
+      color: #222;
+      margin-bottom: 1rem;
+    }
+
+    .price-boxes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .price-card {
+      background: rgba(255,255,255,0.85);
+      padding: 2rem;
+      border-radius: 20px;
+      width: 250px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .price-card h3 {
+      color: #5e17eb;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Surge Calculator */
+    .surge-calculator {
+      margin-top: 3rem;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 2rem;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .surge-calculator input {
+      padding: 0.5rem;
+      width: 120px;
+      margin: 0.5rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .surge-calculator p {
+      margin-top: 1rem;
+      font-weight: bold;
+      color: #5e17eb;
+    }
+
+    /* Contact */
+    .contact {
+      background-color: #f0fff4;
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .contact h2 {
+      color: #4be37a;
+      margin-bottom: 1rem;
+    }
+
+    .contact a {
+      background: #5e17eb;
+      color: white;
+      text-decoration: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .contact a:hover {
+      background: #7d4ef3;
+    }
+
+    footer {
+      background: #5e17eb;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <img src="" alt="VELLOREHUB" class="logo">
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Surge Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Home Section -->
+  <section id="home" class="hero">
+    <h1>Welcome to HYPHEN</h1>
+    <p>Smart, fair, and transparent surge pricing to make every ride count.</p>
+    <a href="#services" class="btn">Explore Our Rides</a>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="services">
+    <h2>Our Ride Services</h2>
+    <div class="service-grid">
+      <div class="service-card">
+        <h3>City Rides</h3>
+        <p>Quick, clean, and cost-efficient urban rides to keep you moving around town seamlessly.</p>
+      </div>
+      <div class="service-card">
+        <h3>Outstation Rides</h3>
+        <p>Plan intercity journeys with reliable drivers and transparent fares.</p>
+      </div>
+      <div class="service-card">
+        <h3>Rental Packages</h3>
+        <p>Hourly or full-day rentals for your business trips, meetings, and errands.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Surge Pricing -->
+  <section id="pricing" class="pricing">
+    <h2>How Surge Pricing Works</h2>
+    <p>Dynamic, fair, and data-driven — ensuring driver availability during high-demand hours.</p>
+    
+    <div class="price-boxes">
+      <div class="price-card">
+        <h3>Base Fare</h3>
+        <p>Starts at ₹60 for city rides.</p>
+      </div>
+      <div class="price-card">
+        <h3>Multiplier</h3>
+        <p>1.0x to 3.0x based on real-time demand.</p>
+      </div>
+      <div class="price-card">
+        <h3>Notifications</h3>
+        <p>Get instant updates when surge levels drop — so you save more.</p>
+      </div>
+    </div>
+
+    <!-- Surge Calculator -->
+    <div class="surge-calculator">
+      <h3>Calculate Surge Price</h3>
+      <input type="number" id="demand" placeholder="Enter Demand">
+      <input type="number" id="supply" placeholder="Enter Supply">
+      <button onclick="calculateSurgePrice()" class="btn">Calculate</button>
+      <p id="surgeResult"></p>
+      <p id="finalPrice"></p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>Have a query or suggestion? Reach out to our team anytime!</p>
+    <a href="mailto:info@VELLOREHUB.com">Email Us</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 VELLOREHUB. All Rights Reserved.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    function calculateSurgePrice() {
+      const baseFare = 60; // Base fare in ₹
+      let demand = parseFloat(document.getElementById('demand').value);
+      let supply = parseFloat(document.getElementById('supply').value);
+
+      if (isNaN(demand) || isNaN(supply) || supply <= 0) {
+        document.getElementById('surgeResult').innerText = "Please enter valid numbers. Supply must be > 0.";
+        document.getElementById('finalPrice').innerText = "";
+        return;
+      }
+
+      let multiplier = 1 + (demand - supply) / supply;
+
+      // Cap multiplier between 1 and 3
+      if (multiplier < 1) multiplier = 1;
+      if (multiplier > 3) multiplier = 3;
+
+      let finalPrice = baseFare * multiplier;
+
+      document.getElementById('surgeResult').innerText = "Surge Multiplier: " + multiplier.toFixed(2) + "x";
+      document.getElementById('finalPrice').innerText = "Final Ride Price: ₹" + finalPrice.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+  
+
